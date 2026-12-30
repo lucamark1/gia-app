@@ -1,0 +1,17 @@
+{
+  "name": "Già — obiettivi e mantra",
+  "short_name": "Già",
+  "description": "Obiettivi, cose da fare, Gantt con milestone e mantra del mattino. Funziona offline.",
+  "lang": "it",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#121117",
+  "theme_color": "#121117",
+  "icons": [
+    { "src": "icona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

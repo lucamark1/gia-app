@@ -1,0 +1,1207 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Già">
+<meta name="theme-color" content="#121117">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icona-192.png">
+<title>Già</title>
+<style>
+:root{
+  --bg:#f6f4ef; --surface:#ffffff; --ink:#1b1a1f; --muted:#6d6a75; --line:#e7e3db;
+  --accent:#F76B15; --danger:#d93d42; --ok:#2f9e63; --link:#2563c9; --radius:18px;
+  --st:env(safe-area-inset-top); --sb:env(safe-area-inset-bottom);
+  --round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#121117; --surface:#1c1b22; --ink:#f2f0f5; --muted:#9a96a3; --line:#2d2b34; --link:#7aa7ff; --danger:#ff6b70}
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--link)}
+[hidden]{display:none!important}
+
+#main{padding:calc(var(--st) + 14px) 16px calc(var(--sb) + 100px);max-width:640px;margin:0 auto}
+/* fascia smerigliata sotto la barra di stato dell'iPhone: il testo non ci scorre sotto */
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:var(--st);z-index:15;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);pointer-events:none}
+h1.page{font:800 34px/1.1 var(--round);letter-spacing:-.02em;margin:10px 0 4px}
+h2.sec{font:700 13px/1 var(--round);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:28px 0 10px}
+.sub{color:var(--muted);margin:0 0 20px}
+
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;padding:6px 6px calc(var(--sb) + 6px);
+  background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+.tab{position:relative;flex:1;border:0;background:none;color:var(--muted);font:600 11px/1.2 inherit;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0}
+.tab svg{width:25px;height:25px}
+.tab[aria-current="true"]{color:var(--ink)}
+.tab .badge{position:absolute;top:2px;left:calc(50% + 6px);background:var(--accent);color:#fff;font-size:10px;font-weight:800;border-radius:99px;padding:1px 5px;min-width:16px}
+
+.card{background:var(--surface);border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:0 0 0 1px var(--line)}
+.btn{appearance:none;border:0;border-radius:14px;padding:14px 18px;font-weight:650;background:var(--ink);color:var(--bg);width:100%;display:block;text-align:center;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.danger{background:transparent;color:var(--danger);box-shadow:none}
+.btn.small{width:auto;display:inline-block;padding:9px 14px;font-size:14px;border-radius:11px}
+.btn.big{padding:18px;font-size:18px;border-radius:18px}
+.row{display:flex;gap:10px;align-items:center}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.spacer{flex:1}
+.muted{color:var(--muted)}
+.banner{background:color-mix(in srgb,var(--accent) 14%,var(--surface));border-radius:14px;padding:12px 14px;margin:6px 0 14px;font-size:14px;display:flex;gap:10px;align-items:center}
+.empty{text-align:center;color:var(--muted);padding:34px 10px}
+.empty .ico{font-size:44px;margin-bottom:6px}
+
+.morning-cta{position:relative;overflow:hidden;border:0;width:100%;text-align:left;color:#fff;border-radius:22px;padding:22px 20px;margin:8px 0 6px;
+  background:linear-gradient(135deg,#2a1b4a 0%,#8E4EC6 55%,#F76B15 100%)}
+.morning-cta b{display:block;font:800 24px/1.15 var(--round)}
+.morning-cta span{opacity:.88;font-size:14px}
+.coach{border-left:4px solid #8E4EC6}
+.coach .msg{white-space:pre-wrap;overflow-wrap:anywhere}
+
+.goal-card{position:relative;overflow:hidden;padding:18px 18px 16px 22px;border:0;width:100%;text-align:left;display:block}
+.goal-card::before{content:"";position:absolute;inset:0 auto 0 0;width:7px;background:var(--c)}
+.goal-card .name{font:750 20px/1.2 var(--round)}
+.goal-card .mantra{color:var(--muted);font-size:14px;margin:4px 0 12px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--c);border-radius:inherit;transition:width .4s}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);margin-top:8px}
+
+.goal-head{border-radius:24px;padding:20px;color:var(--fg);background:linear-gradient(150deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));margin:6px 0 4px}
+.goal-head .back{border:0;background:rgba(255,255,255,.2);color:inherit;border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600}
+.goal-head h1{font:800 30px/1.1 var(--round);margin:16px 0 6px;letter-spacing:-.02em}
+.goal-head .m{font-size:15px;opacity:.9}
+.goal-head .bar{background:rgba(255,255,255,.28);margin-top:16px}
+.goal-head .bar>i{background:var(--fg)}
+.goal-head .meta{color:inherit;opacity:.9}
+
+.todo{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)}
+.todo:first-child{border-top:0}
+.check{flex:none;width:30px;height:30px;border-radius:50%;border:2.5px solid var(--c);background:transparent;display:grid;place-items:center;padding:0;color:var(--fg,#fff)}
+.check svg{width:17px;height:17px;opacity:0}
+.check.on{background:var(--c)}
+.check.on svg{opacity:1}
+.todo .txt{flex:1;min-width:0;cursor:pointer;padding-top:2px}
+.todo .t{font-size:17px;font-weight:550;overflow-wrap:anywhere}
+.todo.done .t{text-decoration:line-through;color:var(--muted)}
+.todo .c{font-size:14px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.todo .mm{font-size:13px;color:var(--muted);margin-top:4px}
+.todo.late .mm .due{color:var(--danger);font-weight:650}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:650;padding:6px 11px;border-radius:99px;background:var(--bg);box-shadow:0 0 0 1px var(--line);color:var(--ink);text-decoration:none}
+.chip.wa{background:#25D366;color:#fff;box-shadow:none}
+.chip.tel{background:var(--ink);color:var(--bg);box-shadow:none}
+.prio{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:2px 7px;border-radius:6px;margin-right:6px;vertical-align:1px}
+.prio.alta{background:color-mix(in srgb,var(--danger) 16%,transparent);color:var(--danger)}
+.prio.bassa{background:var(--line);color:var(--muted)}
+.crit{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;margin-right:6px;background:var(--danger);color:#fff;vertical-align:1px}
+.dots{display:inline-flex;gap:4px;vertical-align:middle;margin-right:6px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--c)}
+.gdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+
+.cp-list{margin:8px 0 0;padding:0;list-style:none;counter-reset:cp}
+.cp-list li{counter-increment:cp;display:flex;gap:10px;padding:6px 0;font-size:15px}
+.cp-list li::before{content:counter(cp);flex:none;width:22px;height:22px;border-radius:50%;background:var(--danger);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+
+.ms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.ms{border:0;padding:0;background:none;text-align:center;font-size:13px}
+.ms .img{aspect-ratio:1;border-radius:16px;background:var(--line) center/cover;display:grid;place-items:center;font-size:30px;box-shadow:0 0 0 2.5px var(--c)}
+.ms .tt{font-weight:600;margin-top:6px;overflow-wrap:anywhere}
+.ms .dd{color:var(--muted);font-size:12px}
+
+.zoom{display:inline-flex;background:var(--surface);border-radius:12px;padding:3px;box-shadow:0 0 0 1px var(--line)}
+.zoom button{border:0;background:none;padding:7px 14px;border-radius:9px;font-size:14px;font-weight:600;color:var(--muted)}
+.zoom button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:8px;border-radius:3px;margin-right:5px;vertical-align:1px}
+.gantt{overflow-x:auto;margin:10px -16px 0;padding:0 0 10px;-webkit-overflow-scrolling:touch}
+.g-inner{position:relative}
+.g-months{display:flex;height:30px;border-bottom:1px solid var(--line)}
+.g-months div{flex:none;font-size:12px;font-weight:650;color:var(--muted);padding:8px 6px 0;border-left:1px solid var(--line);white-space:nowrap;overflow:hidden}
+.g-goal{border-bottom:1px solid var(--line);padding-bottom:8px}
+.g-row{position:relative;height:118px}
+.g-name{position:sticky;left:0;display:inline-block;max-width:70vw;padding:8px 16px 0;font:700 15px/1.2 var(--round);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:2;border:0;background:none;color:inherit;text-align:left}
+.g-bar{position:absolute;top:66px;height:14px;border-radius:99px;background:color-mix(in srgb,var(--c) 28%,transparent);overflow:hidden}
+.g-bar>i{display:block;height:100%;background:var(--c)}
+.g-fc{position:absolute;top:58px;width:3px;height:30px;margin-left:-1px;border-radius:3px;background:var(--ink);z-index:1}
+.g-fc.late{background:var(--danger)}
+.g-ms{position:absolute;top:47px;width:52px;height:52px;margin-left:-26px;border-radius:50%;border:3px solid var(--c);background:var(--surface) center/cover;padding:0;display:grid;place-items:center;font-size:22px;box-shadow:0 4px 12px rgba(0,0,0,.18);z-index:2}
+.g-ms span{position:absolute;top:56px;left:50%;transform:translateX(-50%);max-width:120px;overflow:hidden;text-overflow:ellipsis;font-size:11px;font-weight:650;white-space:nowrap;color:var(--muted)}
+.g-ms.up span{top:-19px}
+.g-task{position:relative;height:38px}
+.g-tl{position:sticky;left:0;display:inline-block;max-width:70vw;padding:0 16px;font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);z-index:2;border:0;background:none;text-align:left}
+.g-tb{position:absolute;top:19px;height:11px;min-width:6px;border-radius:4px;background:color-mix(in srgb,var(--c) 50%,transparent)}
+.g-tb.crit{background:var(--danger)}
+.g-today{position:absolute;top:0;bottom:0;width:2px;background:var(--accent);z-index:3;pointer-events:none}
+.g-name,.g-tl{z-index:4!important}
+.g-name span,.g-tl span{background:color-mix(in srgb,var(--bg) 88%,transparent);border-radius:5px;padding:1px 4px;margin-left:-4px}
+.g-today::after{content:"oggi";position:absolute;bottom:2px;left:5px;font-size:11px;font-weight:700;color:var(--accent);background:var(--bg);padding:0 3px;border-radius:4px}
+
+.sheet{position:fixed;inset:0;z-index:60}
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.45);animation:fade .2s}
+.sheet-panel{position:absolute;left:0;right:0;bottom:0;max-height:92vh;max-height:92dvh;overflow:auto;background:var(--surface);border-radius:24px 24px 0 0;padding:10px 16px calc(var(--sb) + 18px);animation:up .26s cubic-bezier(.2,.8,.2,1);max-width:640px;margin:0 auto}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+.sheet h2{font:800 22px/1.2 var(--round);margin:0 0 16px;overflow-wrap:anywhere}
+.f{display:block;margin-bottom:14px;font-size:13px;font-weight:650;color:var(--muted)}
+.f input:not([type=color]):not([type=checkbox]),.f select,.f textarea{display:block;width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.3 inherit;-webkit-appearance:none;appearance:none}
+.f input[type=date]{min-height:46px}
+.f input[type=color]{display:block;margin-top:6px;width:100%;height:44px;border:0;border-radius:12px;padding:0;background:none}
+.f textarea{min-height:90px;resize:vertical}
+.hint{font-weight:400;font-size:12px;margin-top:5px}
+.deps{margin-top:6px;border-radius:12px;background:var(--bg);padding:4px 12px;max-height:200px;overflow:auto}
+.deps label{display:flex;gap:10px;align-items:center;padding:9px 0;font-size:15px;font-weight:500;color:var(--ink);border-top:1px solid var(--line)}
+.deps label:first-child{border-top:0}
+.deps input{width:20px;height:20px;flex:none;accent-color:var(--ink)}
+fieldset{border:0;border-radius:14px;background:var(--bg);padding:12px 12px 2px;margin:0 0 14px}
+fieldset .f input{background:var(--surface)!important}
+legend{float:left;width:100%;font-weight:700;font-size:14px;margin-bottom:10px}
+.sheet-actions{display:grid;gap:8px;margin-top:6px}
+.viewer img{width:100%;border-radius:18px;display:block;margin-bottom:12px}
+.desc-full{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 6px}
+@keyframes up{from{transform:translateY(100%)}}
+@keyframes fade{from{opacity:0}}
+
+.prop{border-left:4px solid var(--c,#8E4EC6)}
+.prop .what{font-weight:650}
+.prop .why{font-size:14px;color:var(--muted);font-style:italic;margin-top:4px}
+.prop .acts{display:flex;gap:8px;margin-top:12px}
+.prop .acts .btn{flex:1}
+.prop.closed{opacity:.55}
+
+#toast{position:fixed;left:50%;bottom:calc(var(--sb) + 90px);transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:.25s;z-index:80;pointer-events:none;max-width:90vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* schermata del mattino */
+#morning{position:fixed;inset:0;z-index:40;background:#0d0b12;color:#fff}
+.slides{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;
+  padding:calc(var(--st) + 64px) 28px calc(var(--sb) + 96px);color:var(--fg);
+  background:radial-gradient(120% 90% at 20% 10%,color-mix(in srgb,var(--c) 92%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 45%,#000) 100%)}
+.slide .tag{font:700 13px/1.3 var(--round);text-transform:uppercase;letter-spacing:.16em;opacity:.8;margin-bottom:20px}
+.slide .big{font:800 clamp(40px,11.5vw,78px)/1.03 var(--round);letter-spacing:-.03em;margin:0;overflow-wrap:break-word;hyphens:auto}
+.slide .small{font:550 clamp(21px,5.8vw,32px)/1.28 var(--round);opacity:.93;margin:22px 0 0}
+.slide .proof{align-self:flex-start;margin-top:34px;background:rgba(255,255,255,.2);border-radius:99px;padding:9px 16px;font-weight:650;font-size:15px}
+.slide.dark-text .proof{background:rgba(0,0,0,.1)}
+.slide .anim{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.slide.in .anim{opacity:1;transform:none}
+.slide.in .anim.d1{transition-delay:.3s}
+.slide.in .anim.d2{transition-delay:.7s}
+.slide .timer{position:absolute;left:28px;right:28px;top:calc(var(--st) + 30px);height:3px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
+.slide.dark-text .timer{background:rgba(0,0,0,.12)}
+.slide .timer i{display:block;height:100%;width:0;background:currentColor}
+.slide.run .timer i{width:100%;transition:width var(--dur,7s) linear}
+.slide.today{--c:#17151d;--fg:#fff;justify-content:flex-start;overflow-y:auto;background:#17151d}
+.slide.today .big{font-size:clamp(36px,10vw,64px)}
+.mt{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12);width:100%;background:none;border-left:0;border-right:0;border-top:0;color:#fff;text-align:left}
+.mt .check{width:40px;height:40px;color:#fff}
+.mt .check svg{width:22px;height:22px}
+.mt b{display:block;font:700 clamp(22px,6vw,30px)/1.2 var(--round)}
+.mt small{display:block;opacity:.7;font-size:14px;margin-top:2px}
+.mt.done b{text-decoration:line-through;opacity:.55}
+.mt.late small{color:#ff9a9d;opacity:1}
+.m-close{position:absolute;z-index:5;top:calc(var(--st) + 44px);right:14px;border:0;background:rgba(0,0,0,.25);color:#fff;width:40px;height:40px;border-radius:50%;font-size:22px;line-height:1}
+.m-dots{position:absolute;z-index:5;left:0;right:0;bottom:calc(var(--sb) + 30px);display:flex;justify-content:center;gap:8px;pointer-events:none}
+.m-dots i{width:8px;height:8px;border-radius:9px;background:rgba(255,255,255,.4);transition:.3s}
+.m-dots i.on{width:24px;background:#fff}
+@media (prefers-reduced-motion:reduce){.slide .anim{transition:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main id="main"></main>
+
+<nav id="tabs">
+  <button class="tab" data-a="tab" data-tab="oggi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="4"/><path d="M12 3v2M4.9 6.9l1.4 1.4M19.1 6.9l-1.4 1.4M2 17h20M6 21h12"/></svg>Oggi</button>
+  <button class="tab" data-a="tab" data-tab="obiettivi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Obiettivi</button>
+  <button class="tab" data-a="tab" data-tab="gantt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h9M8 12h11M6 18h7"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg>Gantt</button>
+  <button class="tab" data-a="tab" data-tab="altro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8" stroke-linecap="round"/></svg>Claude<span class="badge" id="inboxBadge" hidden></span></button>
+</nav>
+
+<div id="morning" hidden></div>
+<div id="sheet" class="sheet" hidden><div class="sheet-bg" data-a="closeSheet"></div><div class="sheet-panel"></div></div>
+<div id="toast"></div>
+<input type="file" id="openFile" accept="application/json,.json" hidden>
+<input type="file" id="imgFile" accept="image/*" hidden>
+
+<script>
+'use strict';
+/* =========================================================
+   Motivazioni: colore + frasi proposte (al passato)
+   ========================================================= */
+const CATS = {
+  forma:     {label:'Forma fisica',       color:'#E5484D', done:['Ti sei messo in forma.','Sei a tuo agio con il tuo fisico.'],          path:['Ti sei allenato anche quando era difficile.','Il tuo corpo ha già iniziato a cambiare.']},
+  energia:   {label:'Energia',            color:'#F76B15', done:['Ti sei svegliato pieno di energia.','Hai affrontato la giornata con slancio.'], path:['Hai curato sonno e abitudini.','La tua energia è cresciuta giorno dopo giorno.']},
+  calma:     {label:'Calma e benessere',  color:'#3E63DD', done:['Hai trovato la tua calma.','Ti sei sentito leggero e presente.'],         path:['Ti sei preso del tempo per te.','Ogni respiro ti ha riportato al centro.']},
+  lavoro:    {label:'Lavoro e progetti',  color:'#30A46C', done:['Hai portato a termine il tuo progetto.','Ne sei andato fiero.'],        path:['Hai fatto un passo concreto ogni giorno.','Il progetto è cresciuto insieme a te.']},
+  studio:    {label:'Studio e crescita',  color:'#8E4EC6', done:['Hai imparato ciò che volevi.','Ti sei sentito sicuro di quello che sai.'], path:['Hai studiato con costanza.','Ogni pagina ti ha reso più preparato.']},
+  soldi:     {label:'Soldi e risparmio',  color:'#E2A400', done:['Hai raggiunto la tua cifra.','Ti sei sentito libero e tranquillo.'],     path:['Hai messo da parte con costanza.','Ogni scelta ha fatto la differenza.']},
+  relazioni: {label:'Relazioni',          color:'#D6409F', done:['Hai coltivato i rapporti che contano.','Ti sei sentito circondato di affetto.'], path:['Ti sei fatto sentire.','Le persone importanti ti hanno sentito vicino.']},
+  fiducia:   {label:'Fiducia in te',      color:'#0090A8', done:['Hai creduto in te stesso.','Hai parlato e agito con sicurezza.'],      path:['Hai fatto ciò che ti spaventava.','Ogni volta sei diventato più sicuro.']},
+};
+const THRESHOLDS = [[0.5,'metà'],[0.66,'due terzi'],[0.75,'tre quarti'],[1,'tutto']];
+const PRIOS = { alta: 0, media: 1, bassa: 2 };
+const PRIO_LABEL = { alta: 'Alta', media: 'Media', bassa: 'Bassa' };
+const MORNING_MAX = 3, SLIDE_SECONDS = 7, REPORT_DAYS = 10;
+
+/* =========================================================
+   Date e utilità
+   ========================================================= */
+const $ = (s, r=document) => r.querySelector(s);
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const today = () => ymd(new Date());
+const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate()+n); return ymd(d); };
+const diffDays = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+const fmt = (s, o={day:'numeric', month:'short'}) => parse(s).toLocaleDateString('it-IT', o);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isDate = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+const last7 = () => { const t = today(); return Array.from({length:7}, (_, i) => addDays(t, -i)); };
+const str = (v, max = 2000) => String(v ?? '').slice(0, max);
+
+function textOn(hex){ // testo bianco finché si legge bene sul colore (scritte grandi), altrimenti scuro
+  const n = parseInt(hex.slice(1), 16), r = n>>16 & 255, g = n>>8 & 255, b = n & 255;
+  const L = c => { c /= 255; return c <= .03928 ? c/12.92 : ((c+.055)/1.055) ** 2.4; };
+  const lum = .2126*L(r) + .7152*L(g) + .0722*L(b);
+  return 1.05/(lum+.05) >= 2.9 ? '#ffffff' : '#1b1a1f';
+}
+const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+let toastT;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
+
+/* =========================================================
+   Link e numeri di telefono nel testo
+   ========================================================= */
+const RX_LINK = /(?:https?:\/\/|www\.)[^\s<>"']+[^\s<>"'.,;:!?)]/gi;
+// con prefisso internazionale (+44 7700 900123) oppure formato italiano (333 123 4567, 06 1234 5678)
+const RX_TEL = /(?<![\w+])(?:(?:\+|00)\d{1,3}(?:[\s.\-]?\d{2,4}){2,4}|(?:3\d{2}|0\d{1,4})[\s.\-\/]?\d{2,4}[\s.\-]?\d{2,4}(?:[\s.\-]?\d{1,4})?)(?!\d)/g;
+function findTokens(text){
+  const out = [];
+  for (const m of text.matchAll(RX_LINK)) out.push({ i: m.index, s: m[0], kind: 'link' });
+  for (const m of text.matchAll(RX_TEL)){
+    const digits = m[0].replace(/\D/g, '');
+    if (digits.length < 9 || digits.length > 15) continue;
+    if (out.some(o => m.index < o.i + o.s.length && o.i < m.index + m[0].length)) continue; // dentro un link
+    out.push({ i: m.index, s: m[0], kind: 'tel' });
+  }
+  return out.sort((a, b) => a.i - b.i);
+}
+const linkHref = s => /^https?:\/\//i.test(s) ? s : 'https://' + s;
+function telHref(s){ const d = s.replace(/[^\d+]/g, ''); return 'tel:' + d; }
+function waHref(s){
+  let d = s.replace(/[^\d+]/g, '');
+  if (d.startsWith('+')) d = d.slice(1); else if (d.startsWith('00')) d = d.slice(2); else d = '39' + d;
+  return 'https://wa.me/' + d;
+}
+function linkify(text){ // testo sicuro con link e numeri cliccabili
+  let html = '', pos = 0;
+  for (const t of findTokens(text)){
+    html += esc(text.slice(pos, t.i));
+    html += t.kind === 'link'
+      ? `<a href="${esc(linkHref(t.s))}" target="_blank" rel="noopener">${esc(t.s)}</a>`
+      : `<a href="${esc(telHref(t.s))}">${esc(t.s)}</a>`;
+    pos = t.i + t.s.length;
+  }
+  return html + esc(text.slice(pos));
+}
+function contactChips(text){
+  const toks = findTokens(text); if (!toks.length) return '';
+  const seen = new Set(), chips = [];
+  for (const t of toks){
+    if (seen.has(t.s)) continue; seen.add(t.s);
+    if (t.kind === 'tel') chips.push(`<a class="chip tel" href="${esc(telHref(t.s))}">📞 Chiama</a><a class="chip wa" href="${esc(waHref(t.s))}" target="_blank" rel="noopener">WhatsApp</a>`);
+    else { let host = t.s; try { host = new URL(linkHref(t.s)).hostname.replace(/^www\./, ''); } catch(_){}
+      chips.push(`<a class="chip" href="${esc(linkHref(t.s))}" target="_blank" rel="noopener">🔗 ${esc(host)}</a>`); }
+  }
+  return `<div class="chips">${chips.slice(0, 4).join('')}</div>`;
+}
+
+/* =========================================================
+   Salvataggio sul telefono (IndexedDB, con riserva localStorage)
+   ========================================================= */
+let S = { goals: [], settings: {}, inbox: null };
+const store = {
+  db: null,
+  open(){ return new Promise((res, rej) => { const r = indexedDB.open('gia', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); },
+  async load(){
+    try { this.db = await this.open();
+      return await new Promise((res, rej) => { const q = this.db.transaction('kv').objectStore('kv').get('state'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
+    } catch(e){ this.db = null; try { return JSON.parse(localStorage.getItem('gia-state')); } catch(_) { return null; } }
+  },
+  async save(data){
+    if (this.db) return new Promise((res, rej) => { const tx = this.db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(data, 'state'); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+    localStorage.setItem('gia-state', JSON.stringify(data));
+  }
+};
+let saveT;
+function save(now){
+  clearTimeout(saveT);
+  const go = () => store.save(S).catch(e => toast('Non riesco a salvare: ' + e.message));
+  now ? go() : (saveT = setTimeout(go, 200));
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') save(true);
+  else maybeMorning();
+});
+
+/* Controlli severi su tutto ciò che arriva da file (niente codice nascosto) */
+const ID_RX = /^[a-z0-9]{1,40}$/i;
+const isId = v => (typeof v === 'string' || typeof v === 'number') && ID_RX.test(String(v));
+const safeId = v => isId(v) ? String(v) : uid();
+const safeImg = v => typeof v === 'string' && /^data:image\/(?:jpeg|png|webp|gif);base64,[A-Za-z0-9+\/]+={0,2}$/.test(v) ? v : '';
+const safePrio = v => PRIOS[v] !== undefined ? v : 'media';
+const safeColor = v => /^#[0-9a-f]{6}$/i.test(v) ? v : null;
+function cleanTodo(t){
+  t = t || {};
+  return {
+    id: safeId(t.id), text: str(t.text, 300), desc: str(t.desc ?? t.comment), priority: safePrio(t.priority),
+    due: isDate(t.due) ? t.due : '', perWeek: Math.max(0, Math.min(7, Math.round(Number(t.perWeek)) || 0)),
+    duration: Math.max(0, Math.min(365, Math.round(Number(t.duration)) || 0)),
+    after: Array.isArray(t.after) ? t.after.filter(isId).map(String).slice(0, 30) : [],
+    done: !!t.done, doneAt: isDate(t.doneAt) ? t.doneAt : '', doneDates: Array.isArray(t.doneDates) ? t.doneDates.filter(isDate) : [],
+  };
+}
+function cleanMilestone(m){ m = m || {}; return { id: safeId(m.id), title: str(m.title, 200), date: isDate(m.date) ? m.date : today(), img: safeImg(m.img) }; }
+function cleanGoal(g){
+  const cat = CATS[g.cat] ? g.cat : 'forma';
+  const two = (a, def) => Array.isArray(a) ? [str(a[0], 200), str(a[1], 300)] : [...def];
+  return {
+    id: safeId(g.id), name: str(g.name, 200) || 'Obiettivo', cat, priority: safePrio(g.priority),
+    color: safeColor(g.color) || CATS[cat].color,
+    start: isDate(g.start) ? g.start : today(), end: isDate(g.end) ? g.end : addDays(today(), 90),
+    done: two(g.done, CATS[cat].done), path: two(g.path, CATS[cat].path),
+    threshold: THRESHOLDS.some(([n]) => n === Number(g.threshold)) ? Number(g.threshold) : 0.66,
+    todos: (Array.isArray(g.todos) ? g.todos : []).filter(t => t && t.text).map(cleanTodo),
+    milestones: (Array.isArray(g.milestones) ? g.milestones : []).filter(Boolean).map(cleanMilestone),
+  };
+}
+const PROP_TYPES = ['addTodo', 'updateTodo', 'addMilestone', 'addGoal'];
+function cleanInbox(x){
+  if (!x || !Array.isArray(x.proposals)) return null;
+  return {
+    date: isDate(x.date) ? x.date : today(), message: str(x.message, 4000),
+    proposals: x.proposals.filter(p => p && PROP_TYPES.includes(p.type)).slice(0, 50).map(p => ({
+      pid: uid(), type: p.type,
+      goalId: isId(p.goalId) ? String(p.goalId) : '', todoId: isId(p.todoId) ? String(p.todoId) : '',
+      todo: p.todo && typeof p.todo === 'object' ? cleanTodo(p.todo) : null,
+      changes: p.changes && typeof p.changes === 'object' ? p.changes : null,
+      milestone: p.milestone && typeof p.milestone === 'object' ? cleanMilestone(p.milestone) : null,
+      goal: p.goal && typeof p.goal === 'object' && p.goal.name ? cleanGoal(p.goal) : null,
+      why: str(p.why, 600), status: ['accettata', 'scartata'].includes(p.status) ? p.status : 'nuova',
+    })),
+  };
+}
+function normalize(data){
+  const out = { goals: [], settings: {}, inbox: null };
+  if (!data || !Array.isArray(data.goals)) return out;
+  const s = data.settings && typeof data.settings === 'object' ? data.settings : {};
+  out.settings = { lastMorning: isDate(s.lastMorning) ? s.lastMorning : '', lastBackup: isDate(s.lastBackup) ? s.lastBackup : '', lastReport: isDate(s.lastReport) ? s.lastReport : '', firstUse: isDate(s.firstUse) ? s.firstUse : '', noAutoMorning: !!s.noAutoMorning };
+  out.goals = data.goals.filter(g => g && g.name).map(cleanGoal);
+  out.inbox = cleanInbox(data.inbox);
+  return out;
+}
+
+/* =========================================================
+   Progressi
+   ========================================================= */
+function weekCount(t){ const s = new Set(last7()); return t.doneDates.filter(d => s.has(d)).length; }
+function doneToday(t){ return t.perWeek ? t.doneDates.includes(today()) : t.done; }
+function goalStats(g){
+  const rec = g.todos.filter(t => t.perWeek > 0);
+  if (rec.length){
+    const need = rec.reduce((a, t) => a + t.perWeek, 0);
+    const got  = rec.reduce((a, t) => a + Math.min(weekCount(t), t.perWeek), 0);
+    return { ratio: got/need, got, need, kind: 'rec' };
+  }
+  if (!g.todos.length) return { ratio: 0, got: 0, need: 0, kind: 'none' };
+  const got = g.todos.filter(t => t.done).length;
+  return { ratio: got/g.todos.length, got, need: g.todos.length, kind: 'one' };
+}
+const onTrack = g => { const s = goalStats(g); return s.need > 0 && s.ratio >= g.threshold - 1e-9; };
+function statsLabel(g){
+  const s = goalStats(g);
+  if (s.kind === 'rec') return `${s.got} su ${s.need} negli ultimi 7 giorni`;
+  if (s.kind === 'one') return `${s.got} su ${s.need} completate`;
+  return 'Nessuna attività ancora';
+}
+const isLate = t => !t.perWeek && !t.done && t.due && t.due < today();
+
+/* =========================================================
+   Percorso critico (metodo CPM) — solo sui task singoli
+   Si attiva quando almeno un task ha una durata o un "viene dopo di".
+   I giorni contano da oggi; i task già fatti durano 0.
+   ========================================================= */
+function cpm(g){
+  const tasks = g.todos.filter(t => !t.perWeek);
+  const active = tasks.some(t => t.duration > 0 || t.after.length) && tasks.some(t => !t.done);
+  if (!active) return { active: false, R: {} };
+  const byId = new Map(tasks.map(t => [t.id, t]));
+  const preds = t => t.after.filter(id => byId.has(id) && id !== t.id);
+  const succ = new Map(tasks.map(t => [t.id, []])), indeg = new Map(tasks.map(t => [t.id, 0]));
+  tasks.forEach(t => preds(t).forEach(p => { succ.get(p).push(t.id); indeg.set(t.id, indeg.get(t.id) + 1); }));
+  const order = [], q = tasks.filter(t => !indeg.get(t.id)).map(t => t.id);
+  while (q.length){ const id = q.shift(); order.push(id); for (const s of succ.get(id)){ indeg.set(s, indeg.get(s) - 1); if (!indeg.get(s)) q.push(s); } }
+  tasks.forEach(t => { if (!order.includes(t.id)) order.push(t.id); }); // eventuali giri chiusi: ignorati
+  const dur = t => t.done ? 0 : Math.max(1, t.duration || 1);
+  const R = {};
+  for (const id of order){ const t = byId.get(id); let es = 0; for (const p of preds(t)) if (R[p]) es = Math.max(es, R[p].ef); R[id] = { es, ef: es + dur(t) }; }
+  const finish = Math.max(0, ...Object.values(R).map(r => r.ef));
+  for (const id of [...order].reverse()){
+    const t = byId.get(id); let lf = finish;
+    for (const s of succ.get(id)) if (R[s] && R[s].ls !== undefined) lf = Math.min(lf, R[s].ls);
+    Object.assign(R[id], { lf, ls: lf - dur(t) });
+    R[id].slack = R[id].ls - R[id].es;
+    R[id].critical = !t.done && R[id].slack === 0;
+    R[id].start = addDays(today(), R[id].es); R[id].end = addDays(today(), Math.max(R[id].es, R[id].ef - 1));
+  }
+  const forecast = addDays(today(), Math.max(0, finish - 1));
+  const chain = order.filter(id => R[id].critical).sort((a, b) => R[a].es - R[b].es).map(id => byId.get(id));
+  return { active: true, R, finish, forecast, late: forecast > g.end, overBy: diffDays(g.end, forecast), chain };
+}
+const cpmCache = new Map();
+function cpmOf(g){ if (!cpmCache.has(g.id)) cpmCache.set(g.id, cpm(g)); return cpmCache.get(g.id); }
+
+/* Cosa fare oggi: scaduti, in scadenza oggi, abitudini da completare, task critici da iniziare */
+function todayTasks(){
+  const t = today(), out = [];
+  for (const g of S.goals){
+    const c = cpmOf(g);
+    for (const td of g.todos){
+      if (td.perWeek){ if (weekCount(td) < td.perWeek || doneToday(td)) out.push({ g, td }); continue; }
+      const crit = c.active && c.R[td.id] && c.R[td.id].critical && c.R[td.id].es === 0;
+      if ((!td.done && ((td.due && td.due <= t) || crit)) || (td.done && td.doneAt === t)) out.push({ g, td });
+    }
+  }
+  const rank = ({ g, td }) => [doneToday(td) ? 1 : 0, isLate(td) ? 0 : 1, PRIOS[td.priority], (cpmOf(g).R[td.id] || {}).critical ? 0 : 1, td.due || '9999'];
+  return out.sort((a, b) => { const x = rank(a), y = rank(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1; return 0; });
+}
+function upcoming(){
+  const t = today(), lim = addDays(t, 7), out = [];
+  for (const g of S.goals){
+    for (const td of g.todos) if (!td.perWeek && !td.done && td.due > t && td.due <= lim) out.push({ g, td, date: td.due });
+    for (const m of g.milestones) if (m.date >= t && m.date <= lim) out.push({ g, m, date: m.date });
+  }
+  return out.sort((a, b) => a.date.localeCompare(b.date) || (a.td && b.td ? PRIOS[a.td.priority] - PRIOS[b.td.priority] : 0));
+}
+function toggleTodo(gid, tid){
+  const g = S.goals.find(x => x.id === gid), td = g && g.todos.find(x => x.id === tid);
+  if (!td) return;
+  const t = today();
+  if (td.perWeek) td.doneDates = td.doneDates.includes(t) ? td.doneDates.filter(d => d !== t) : [...td.doneDates, t];
+  else { td.done = !td.done; td.doneAt = td.done ? t : ''; }
+  if (navigator.vibrate) navigator.vibrate(12);
+  changed();
+  return td;
+}
+function changed(){ cpmCache.clear(); save(); }
+const goalsByPrio = () => S.goals.map((g, i) => [g, i]).sort((a, b) => PRIOS[a[0].priority] - PRIOS[b[0].priority] || a[1] - b[1]).map(x => x[0]);
+
+/* =========================================================
+   Navigazione
+   ========================================================= */
+const view = { tab: 'oggi', goal: null, zoom: 'm' };
+function pendingProposals(){ return S.inbox ? S.inbox.proposals.filter(p => p.status === 'nuova') : []; }
+/* Promemoria: dopo REPORT_DAYS giorni senza "Manda a Claude" (contando dal primo uso se non l'hai mai fatto) */
+function daysSinceReport(){
+  if (!S.goals.length) return 0;
+  const base = S.settings.lastReport || S.settings.firstUse || today();
+  return diffDays(base, today());
+}
+const reportDue = () => daysSinceReport() >= REPORT_DAYS;
+function render(){
+  cpmCache.clear();
+  document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-current', String(b.dataset.tab === view.tab)));
+  const n = pendingProposals().length, due = reportDue(), badge = $('#inboxBadge');
+  badge.hidden = !n && !due; badge.textContent = n || '!';
+  try { // pallino sull'icona dell'app (iPhone: solo se hai permesso le notifiche)
+    if (n + (due ? 1 : 0) > 0 && navigator.setAppBadge) navigator.setAppBadge(n + (due ? 1 : 0)).catch(() => {});
+    else if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {});
+  } catch(_){}
+  const m = $('#main');
+  if (view.tab === 'obiettivi' && view.goal && S.goals.some(g => g.id === view.goal)) m.innerHTML = renderGoal(S.goals.find(g => g.id === view.goal));
+  else if (view.tab === 'obiettivi') { view.goal = null; m.innerHTML = renderBoard(); }
+  else if (view.tab === 'gantt') { m.innerHTML = renderGantt(); scrollGanttToToday(); }
+  else if (view.tab === 'altro') m.innerHTML = renderAltro();
+  else m.innerHTML = renderToday();
+}
+
+function reportBanner(){
+  if (!reportDue()) return '';
+  const d = daysSinceReport();
+  return `<div class="banner" style="background:color-mix(in srgb,#8E4EC6 16%,var(--surface))"><span>📨</span><span class="spacer">${S.settings.lastReport ? `Sono passati ${d} giorni dall'ultimo invio a Claude.` : 'Non hai ancora mandato i tuoi progressi a Claude.'} Mandali ora: ti aiuto con i prossimi passi.</span><button class="btn small" data-a="report">Manda</button></div>`;
+}
+function backupBanner(){
+  if (!S.goals.length) return '';
+  const last = S.settings.lastBackup;
+  if (last && diffDays(last, today()) < 14) return '';
+  return `<div class="banner"><span>💾</span><span class="spacer">${last ? `Ultima copia di sicurezza: ${fmt(last)}.` : 'Non hai ancora fatto una copia di sicurezza.'}</span><button class="btn small" data-a="export">Fai ora</button></div>`;
+}
+
+function todoRow(g, td, showGoal){
+  const on = doneToday(td) || (!td.perWeek && td.done);
+  const c = cpmOf(g), r = c.active && !td.perWeek ? c.R[td.id] : null;
+  const bits = [];
+  if (showGoal) bits.push(`<span class="gdot"></span>${esc(g.name)}`);
+  if (td.perWeek){
+    const n = weekCount(td);
+    bits.push(`<span class="dots">${Array.from({length: td.perWeek}, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>${Math.min(n, td.perWeek)} su ${td.perWeek} a settimana`);
+  } else {
+    if (td.due) bits.push(`<span class="due">${isLate(td) ? '⚠︎ scaduto il ' : td.due === today() ? 'scade oggi' : 'entro il '}${td.due === today() && !isLate(td) ? '' : fmt(td.due)}</span>`);
+    if (r && !td.done) bits.push(r.critical ? `inizio ${r.es ? fmt(r.start) : 'oggi'} · ${Math.max(1, td.duration || 1)} g` : `margine ${r.slack} g`);
+  }
+  const badges = (td.priority !== 'media' && !td.done ? `<span class="prio ${td.priority}">${PRIO_LABEL[td.priority]}</span>` : '') + (r && r.critical ? '<span class="crit">critico</span>' : '');
+  return `<div class="todo ${(!td.perWeek && td.done) ? 'done' : ''} ${isLate(td) ? 'late' : ''}" style="--c:${g.color};--fg:${textOn(g.color)}">
+    <button class="check ${on ? 'on' : ''}" data-a="toggle" data-g="${g.id}" data-t="${td.id}" aria-label="Segna come fatto">${ICON_CHECK}</button>
+    <div class="txt" data-a="editTodo" data-g="${g.id}" data-t="${td.id}" role="button" tabindex="0">
+      <div class="t">${badges}${esc(td.text)}</div>${td.desc ? `<div class="c">${linkify(td.desc)}</div>` : ''}
+      ${bits.length ? `<div class="mm">${bits.join(' · ')}</div>` : ''}
+      ${td.done ? '' : contactChips(td.desc + ' ' + td.text)}
+    </div></div>`;
+}
+
+/* ---------- OGGI ---------- */
+function renderToday(){
+  const d = new Date(), h = d.getHours();
+  const hello = h < 13 ? 'Buongiorno' : h < 18 ? 'Buon pomeriggio' : 'Buonasera';
+  const date = d.toLocaleDateString('it-IT', {weekday:'long', day:'numeric', month:'long'});
+  if (!S.goals.length) return `
+    <h1 class="page">${hello}</h1><p class="sub">${date}</p>
+    <div class="card empty"><div class="ico">🌅</div><p><b>Ogni mattina qui leggerai chi sei già diventato.</b><br>Inizia creando il tuo primo obiettivo.</p>
+      <div class="sheet-actions"><button class="btn" data-a="newGoal">Crea un obiettivo</button><button class="btn ghost" data-a="example">Prova con un esempio</button></div></div>`;
+  const list = todayTasks(), next = upcoming(), props = pendingProposals();
+  return `
+    <h1 class="page">${hello}</h1><p class="sub">${date}</p>
+    ${reportBanner()}${backupBanner()}
+    <button class="morning-cta" data-a="morning"><b>▶ Il tuo mantra del mattino</b><span>meno di un minuto · leggilo ad alta voce</span></button>
+    ${S.inbox && S.inbox.message && props.length ? `<div class="card coach" style="margin-top:12px"><div class="muted" style="font-size:13px;font-weight:650">💬 Da Claude · ${fmt(S.inbox.date)}</div>
+      <p class="msg" style="margin:6px 0 10px">${linkify(S.inbox.message.length > 220 ? S.inbox.message.slice(0, 220) + '…' : S.inbox.message)}</p>
+      <button class="btn small" data-a="tab" data-tab="altro">Vedi ${props.length} ${props.length === 1 ? 'proposta' : 'proposte'}</button></div>` : ''}
+    <h2 class="sec">Da fare oggi</h2>
+    <div class="card">${list.length ? list.map(x => todoRow(x.g, x.td, true)).join('') : '<p class="muted" style="margin:4px 0">Niente in scadenza oggi. Goditi la giornata, o aggiungi qualcosa dai tuoi obiettivi.</p>'}</div>
+    ${next.length ? `<h2 class="sec">Prossimi 7 giorni</h2><div class="card">${next.map(x => x.td ? todoRow(x.g, x.td, true) :
+      `<div class="todo" style="--c:${x.g.color}"><div class="check" style="border:0;font-size:20px">🏁</div><div class="txt" data-a="viewMs" data-g="${x.g.id}" data-m="${x.m.id}"><div class="t">${esc(x.m.title)}</div><div class="mm"><span class="gdot"></span>${esc(x.g.name)} · milestone del ${fmt(x.m.date)}</div></div></div>`).join('')}</div>` : ''}`;
+}
+
+/* ---------- OBIETTIVI ---------- */
+function renderBoard(){
+  return `
+    <div class="row"><h1 class="page spacer">Obiettivi</h1><button class="btn small" data-a="newGoal">+ Nuovo</button></div>
+    <p class="sub">In ordine di priorità. Tocca un obiettivo per vedere le cose da fare.</p>
+    ${S.goals.length ? goalsByPrio().map(g => {
+      const s = goalStats(g), ok = onTrack(g), c = cpmOf(g);
+      const right = c.active ? (c.late ? `⚠︎ arrivo ${fmt(c.forecast)}` : `arrivo ${fmt(c.forecast)}`) : ok ? 'in linea ✓' : 'fino al ' + fmt(g.end);
+      return `<button class="card goal-card" style="--c:${g.color}" data-a="openGoal" data-g="${g.id}">
+        <div class="name">${g.priority !== 'media' ? `<span class="prio ${g.priority}">${PRIO_LABEL[g.priority]}</span>` : ''}${esc(g.name)}</div>
+        <div class="mantra">“${esc((ok ? g.done : g.path)[0])}”</div>
+        <div class="bar"><i style="width:${Math.round(s.ratio*100)}%"></i></div>
+        <div class="meta"><span>${statsLabel(g)}</span><span style="${c.late ? 'color:var(--danger);font-weight:650' : ''}">${right}</span></div>
+      </button>`; }).join('')
+    : `<div class="card empty"><div class="ico">🎯</div><p>Nessun obiettivo ancora.</p><div class="sheet-actions"><button class="btn" data-a="newGoal">Crea un obiettivo</button><button class="btn ghost" data-a="example">Prova con un esempio</button></div></div>`}`;
+}
+
+function renderGoal(g){
+  const s = goalStats(g), ok = onTrack(g), fg = textOn(g.color), c = cpmOf(g);
+  const sortT = (a, b) => (isLate(a) ? 0 : 1) - (isLate(b) ? 0 : 1) || PRIOS[a.priority] - PRIOS[b.priority] || ((c.R[a.id] || {}).es ?? 0) - ((c.R[b.id] || {}).es ?? 0) || (a.due || '9999').localeCompare(b.due || '9999');
+  const habits = g.todos.filter(t => t.perWeek), open = g.todos.filter(t => !t.perWeek && !t.done).sort(sortT), closed = g.todos.filter(t => !t.perWeek && t.done);
+  const ms = [...g.milestones].sort((a, b) => a.date.localeCompare(b.date));
+  return `
+    <div class="goal-head" style="--c:${g.color};--fg:${fg}">
+      <div class="row"><button class="back" data-a="back">‹ Obiettivi</button><span class="spacer"></span><button class="back" data-a="editGoal" data-g="${g.id}">Modifica</button></div>
+      <h1>${esc(g.name)}</h1>
+      <div class="m">“${esc((ok ? g.done : g.path).filter(Boolean).join(' '))}”</div>
+      <div class="bar"><i style="width:${Math.round(s.ratio*100)}%"></i></div>
+      <div class="meta"><span>${statsLabel(g)}</span><span>${fmt(g.start)} → ${fmt(g.end)}</span></div>
+    </div>
+    ${c.active ? `<h2 class="sec">Percorso critico</h2><div class="card">
+      <div><b>Arrivo previsto: ${fmt(c.forecast, {weekday:'short', day:'numeric', month:'long'})}</b><br>
+      <span style="color:${c.late ? 'var(--danger)' : 'var(--ok)'};font-weight:600">${c.late ? `⚠︎ ${c.overBy} ${c.overBy === 1 ? 'giorno' : 'giorni'} oltre la fine (${fmt(g.end)})` : `✓ dentro la fine (${fmt(g.end)})`}</span></div>
+      ${c.chain.length ? `<p class="muted" style="font-size:14px;margin:10px 0 0">Se uno di questi slitta, slitta tutto l'obiettivo:</p><ol class="cp-list">${c.chain.map(t => `<li><span>${esc(t.text)} <span class="muted">· ${Math.max(1, t.duration || 1)} g</span></span></li>`).join('')}</ol>` : ''}</div>` : ''}
+    <div class="row"><h2 class="sec spacer">Cose da fare</h2><button class="btn small ghost" data-a="newTodo" data-g="${g.id}" style="margin-top:14px">+ Aggiungi</button></div>
+    <div class="card">${open.length ? open.map(t => todoRow(g, t)).join('') : '<p class="muted" style="margin:4px 0">Aggiungi la prima cosa da fare. Per le abitudini (es. allenamento 3 volte a settimana) scegli quante volte a settimana.</p>'}</div>
+    ${habits.length ? `<h2 class="sec">Abitudini</h2><div class="card">${habits.map(t => todoRow(g, t)).join('')}</div>` : ''}
+    ${closed.length ? `<h2 class="sec">Completate (${closed.length})</h2><div class="card">${closed.map(t => todoRow(g, t)).join('')}</div>` : ''}
+    <div class="row"><h2 class="sec spacer">Milestone</h2><button class="btn small ghost" data-a="newMs" data-g="${g.id}" style="margin-top:14px">+ Milestone</button></div>
+    ${ms.length ? `<div class="ms-grid" style="--c:${g.color}">${ms.map(m => `
+      <button class="ms" data-a="viewMs" data-g="${g.id}" data-m="${m.id}">
+        <div class="img" style="${m.img ? `background-image:url('${m.img}')` : ''}">${m.img ? '' : '🏁'}</div>
+        <div class="tt">${esc(m.title)}</div><div class="dd">${fmt(m.date)}</div></button>`).join('')}</div>`
+      : '<p class="muted">Le tappe intermedie, con una foto che le rappresenta. Le vedrai sul Gantt.</p>'}`;
+}
+
+/* ---------- GANTT ---------- */
+function ganttRange(){
+  const t = today(); let min = t, max = addDays(t, 120);
+  for (const g of S.goals){
+    if (g.start < min) min = g.start; if (g.end > max) max = g.end;
+    for (const m of g.milestones){ if (m.date < min) min = m.date; if (m.date > max) max = m.date; }
+    const c = cpmOf(g); if (c.active && c.forecast > max) max = c.forecast;
+  }
+  const a = parse(addDays(min, -10)); a.setDate(1);
+  const b = parse(addDays(max, 20)); b.setMonth(b.getMonth()+1, 0);
+  return [ymd(a), ymd(b)];
+}
+const ppdNow = () => view.zoom === 'w' ? 14 : 4;
+function renderGantt(){
+  const head = `<div class="row"><h1 class="page spacer">Gantt</h1>
+    <div class="zoom"><button data-a="zoom" data-z="m" aria-pressed="${view.zoom === 'm'}">Mesi</button><button data-a="zoom" data-z="w" aria-pressed="${view.zoom === 'w'}">Settimane</button></div></div>
+    <p class="sub" style="margin-bottom:0">Scorri di lato. Tocca una foto per aprire la milestone.</p>`;
+  if (!S.goals.length) return head + `<div class="card empty" style="margin-top:20px"><div class="ico">📅</div><p>Crea un obiettivo con date di inizio e fine per vederlo qui.</p></div>`;
+  const ppd = ppdNow();
+  const [min, max] = ganttRange(), W = (diffDays(min, max) + 1) * ppd;
+  const x = s => diffDays(min, s) * ppd;
+  let months = '', d = parse(min);
+  while (ymd(d) <= max){
+    const dim = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
+    const lbl = d.toLocaleDateString('it-IT', {month: ppd > 6 ? 'long' : 'short'}) + (d.getMonth() === 0 || ymd(d) === min ? ' ' + d.getFullYear() : '');
+    months += `<div style="width:${dim*ppd}px">${lbl}</div>`;
+    d = new Date(d.getFullYear(), d.getMonth()+1, 1);
+  }
+  const anyCpm = S.goals.some(g => cpmOf(g).active);
+  const rows = goalsByPrio().map(g => {
+    const s = goalStats(g), c = cpmOf(g), left = x(g.start), w = Math.max(ppd, (diffDays(g.start, g.end)+1) * ppd);
+    const tasks = c.active ? g.todos.filter(t => !t.perWeek && !t.done && c.R[t.id]).sort((a, b) => c.R[a.id].es - c.R[b.id].es) : [];
+    return `<div class="g-goal" style="--c:${g.color};width:${W}px">
+      <div class="g-row">
+        <button class="g-name" data-a="openGoalFromGantt" data-g="${g.id}"><span>${esc(g.name)}</span></button>
+        <div class="g-bar" style="left:${left}px;width:${w}px"><i style="width:${Math.round(s.ratio*100)}%"></i></div>
+        ${c.active ? `<div class="g-fc ${c.late ? 'late' : ''}" style="left:${x(c.forecast) + ppd}px" title="Arrivo previsto"></div>` : ''}
+        ${[...g.milestones].sort((a, b) => a.date.localeCompare(b.date)).map((m, i) => `<button class="g-ms ${i % 2 ? 'up' : ''}" data-a="viewMs" data-g="${g.id}" data-m="${m.id}" style="left:${x(m.date) + ppd/2}px;${m.img ? `background-image:url('${m.img}')` : ''}" aria-label="${esc(m.title)}">${m.img ? '' : '🏁'}<span>${esc(m.title)}</span></button>`).join('')}
+      </div>
+      ${tasks.map(t => { const r = c.R[t.id]; return `<div class="g-task">
+        <button class="g-tl" data-a="editTodo" data-g="${g.id}" data-t="${t.id}"><span>${r.critical ? '● ' : ''}${esc(t.text)}</span></button>
+        <div class="g-tb ${r.critical ? 'crit' : ''}" style="left:${x(r.start)}px;width:${Math.max(ppd, (r.ef - r.es) * ppd)}px"></div></div>`; }).join('')}
+    </div>`;
+  }).join('');
+  return head + (anyCpm ? `<div class="legend"><span><i style="background:var(--danger)"></i>task critico</span><span><i style="background:var(--muted)"></i>task con margine</span><span><i style="background:var(--ink);width:3px;height:12px"></i>arrivo previsto</span></div>` : '')
+    + `<div class="gantt" id="gantt"><div class="g-inner" style="width:${W}px">
+    <div class="g-months">${months}</div>${rows}
+    <div class="g-today" style="left:${x(today()) + ppd/2}px"></div></div></div>`;
+}
+function scrollGanttToToday(){
+  const el = $('#gantt'); if (!el) return;
+  const [min] = ganttRange();
+  el.scrollLeft = Math.max(0, diffDays(min, today()) * ppdNow() - 70);
+}
+
+/* ---------- CLAUDE E BACKUP ---------- */
+function proposalText(p){
+  const g = S.goals.find(x => x.id === p.goalId);
+  const gname = g ? `«${esc(g.name)}»` : '<span style="color:var(--danger)">obiettivo non trovato</span>';
+  const td = g && p.todoId ? g.todos.find(t => t.id === p.todoId) : null;
+  const det = t => [t.priority !== 'media' ? 'priorità ' + t.priority : '', t.perWeek ? `${t.perWeek} volte a settimana` : '', t.due ? 'entro il ' + fmt(t.due) : '', t.duration ? t.duration + ' g' : ''].filter(Boolean).join(' · ');
+  switch (p.type){
+    case 'addTodo': return `<div class="what">＋ Nuovo task in ${gname}: ${esc(p.todo.text)}</div>${det(p.todo) ? `<div class="muted" style="font-size:14px">${det(p.todo)}</div>` : ''}${p.todo.desc ? `<div style="font-size:14px;margin-top:4px;white-space:pre-wrap">${linkify(p.todo.desc)}</div>` : ''}`;
+    case 'updateTodo': {
+      const ch = changesOf(p), labels = { text:'testo', desc:'descrizione', priority:'priorità', due:'scadenza', duration:'durata (g)', perWeek:'volte a settimana', after:'viene dopo di', done:'fatto' };
+      return `<div class="what">✎ Modifica ${td ? `«${esc(td.text)}»` : '<span style="color:var(--danger)">task non trovato</span>'} in ${gname}</div>
+        <div class="muted" style="font-size:14px">${Object.entries(ch).map(([k, v]) => `${labels[k]} → ${esc(k === 'due' && v ? fmt(v) : k === 'after' ? v.map(id => (g && g.todos.find(t => t.id === id) || {}).text || '?').join(', ') : k === 'done' ? (v ? 'sì' : 'no') : v)}`).join(' · ') || 'nessuna modifica valida'}</div>`;
+    }
+    case 'addMilestone': return `<div class="what">🏁 Nuova milestone in ${gname}: ${esc(p.milestone.title)}</div><div class="muted" style="font-size:14px">${fmt(p.milestone.date, {day:'numeric', month:'long', year:'numeric'})}</div>`;
+    case 'addGoal': return `<div class="what">🎯 Nuovo obiettivo: ${esc(p.goal.name)}</div><div class="muted" style="font-size:14px">${fmt(p.goal.start)} → ${fmt(p.goal.end)} · ${p.goal.todos.length} task</div>`;
+  }
+  return '';
+}
+function changesOf(p){ // solo i campi ammessi, già ripuliti
+  const c = p.changes || {}, out = {}, clean = cleanTodo({ ...c, text: 'x' });
+  for (const k of ['text', 'desc', 'priority', 'due', 'duration', 'perWeek', 'after', 'done']) if (k in c) out[k] = clean[k];
+  if ('text' in out && !str(c.text).trim()) delete out.text;
+  return out;
+}
+function canApply(p){
+  if (p.type === 'addGoal') return !!p.goal;
+  const g = S.goals.find(x => x.id === p.goalId); if (!g) return false;
+  if (p.type === 'updateTodo') return !!g.todos.find(t => t.id === p.todoId) && Object.keys(changesOf(p)).length > 0;
+  return p.type === 'addTodo' ? !!(p.todo && p.todo.text.trim()) : !!(p.milestone && p.milestone.title.trim());
+}
+function applyProposal(p){
+  if (!canApply(p)) return false;
+  const g = S.goals.find(x => x.id === p.goalId);
+  if (p.type === 'addGoal'){ const ng = cleanGoal(p.goal); if (S.goals.some(x => x.id === ng.id)) ng.id = uid(); S.goals.push(ng); }
+  if (p.type === 'addTodo'){ const t = cleanTodo(p.todo); if (g.todos.some(x => x.id === t.id)) t.id = uid(); t.done = false; t.doneAt = ''; t.doneDates = []; g.todos.push(t); }
+  if (p.type === 'addMilestone'){ const m = cleanMilestone(p.milestone); if (g.milestones.some(x => x.id === m.id)) m.id = uid(); g.milestones.push(m); }
+  if (p.type === 'updateTodo'){ const t = g.todos.find(x => x.id === p.todoId), ch = changesOf(p);
+    if (ch.after) ch.after = ch.after.filter(id => id !== t.id);
+    if ('done' in ch){ ch.doneAt = ch.done ? today() : ''; }
+    if (ch.perWeek) ch.due = '';
+    Object.assign(t, ch); }
+  p.status = 'accettata';
+  return true;
+}
+function renderAltro(){
+  const last = S.settings.lastBackup, rep = S.settings.lastReport, inbox = S.inbox;
+  const pend = pendingProposals();
+  return `
+    <h1 class="page">Claude</h1>
+    <p class="sub">Mandami il tuo avanzamento: ti aiuto a decidere i prossimi passi e ti rimando delle proposte da accettare o scartare.</p>
+    <div class="card">
+      <div class="sheet-actions">
+        <button class="btn" data-a="report">Manda a Claude</button>
+        <button class="btn ghost" data-a="openFile">Apri aggiornamento di Claude</button>
+      </div>
+      <p class="muted" style="font-size:13px;margin-bottom:0">«Manda a Claude» crea un file <b>.zip</b> (senza foto): mandalo su <b>WhatsApp</b>, anche a te stesso. Dal Mac salvalo nella cartella <b>workspace › idee › app-obiettivi-mantra › avanzamenti › da-whatsapp</b> e scrivi a Claude: <i>leggi l'ultimo avanzamento</i>. La risposta di Claude ti torna su WhatsApp: salvala su File e aprila da qui.<br>${rep ? `Ultimo invio: ${fmt(rep)} · ` : ''}Promemoria ogni ${REPORT_DAYS} giorni.</p>
+    </div>
+    ${inbox ? `<div class="row"><h2 class="sec spacer">Proposte del ${fmt(inbox.date)}</h2>${pend.length > 1 ? `<button class="btn small ghost" data-a="acceptAll" style="margin-top:14px">Accetta tutte</button>` : ''}</div>
+      ${inbox.message ? `<div class="card coach"><div class="msg">${linkify(inbox.message)}</div></div>` : ''}
+      ${inbox.proposals.map(p => { const g = S.goals.find(x => x.id === p.goalId), ok = canApply(p); return `
+        <div class="card prop ${p.status !== 'nuova' ? 'closed' : ''}" style="--c:${g ? g.color : '#8E4EC6'}">
+          ${proposalText(p)}${p.why ? `<div class="why">${linkify(p.why)}</div>` : ''}
+          ${p.status === 'nuova' ? `<div class="acts">${ok ? `<button class="btn small" data-a="acceptProp" data-p="${p.pid}">Accetta</button>` : ''}<button class="btn small ghost" data-a="rejectProp" data-p="${p.pid}">Scarta</button></div>` : `<div class="muted" style="font-size:13px;margin-top:8px;font-weight:650">${p.status === 'accettata' ? '✓ accettata' : '✕ scartata'}</div>`}
+        </div>`; }).join('')}
+      ${pend.length ? '' : '<button class="btn small ghost" data-a="clearInbox">Archivia queste proposte</button>'}` : ''}
+
+    <h2 class="sec">Copia di sicurezza</h2>
+    <div class="card">
+      <p style="margin-top:0" class="muted">I tuoi dati stanno solo su questo telefono. Se cancelli l'app li perdi: fai una copia ogni tanto.${last ? '<br>Ultima: ' + fmt(last, {day:'numeric', month:'long', year:'numeric'}) + '.' : '<br>Mai fatta finora.'}</p>
+      <div class="sheet-actions">
+        <button class="btn ghost" data-a="export">Salva una copia completa (con foto)</button>
+        <button class="btn ghost" data-a="openFile">Ripristina da una copia</button>
+      </div>
+    </div>
+    <h2 class="sec">Impostazioni</h2>
+    <div class="card">
+      <button class="btn ghost" data-a="toggleAuto">${S.settings.noAutoMorning ? 'Riattiva il mantra automatico al mattino' : 'Disattiva il mantra automatico al mattino'}</button>
+      <div style="height:8px"></div>
+      <button class="btn danger" data-a="wipe">Cancella tutti i dati</button>
+    </div>
+    <p class="muted" style="text-align:center;font-size:12px">Già · funziona anche senza internet</p>`;
+}
+
+/* =========================================================
+   Schermata del mattino (meno di un minuto)
+   ========================================================= */
+let slideT = null;
+function openMorning(){
+  if (!S.goals.length) return;
+  S.settings.lastMorning = today(); save();
+  const date = new Date().toLocaleDateString('it-IT', {weekday:'long', day:'numeric', month:'long'});
+  const slides = goalsByPrio().slice(0, MORNING_MAX).map((g, i) => {
+    const ok = onTrack(g), m = ok ? g.done : g.path, fg = textOn(g.color);
+    return `<section class="slide ${fg !== '#ffffff' ? 'dark-text' : ''}" style="--c:${g.color};--fg:${fg};--dur:${SLIDE_SECONDS}s">
+      <div class="timer"><i></i></div>
+      <div class="tag anim">${i === 0 ? esc(date) + ' · ' : ''}${esc(g.name)}</div>
+      <h1 class="big anim d1">${esc(m[0] || g.name)}</h1>
+      ${m[1] ? `<p class="small anim d1">${esc(m[1])}</p>` : ''}
+      <div class="proof anim d2">${ok ? '✓ ' : ''}${statsLabel(g)}</div></section>`;
+  });
+  slides.push(`<section class="slide today" id="mToday"></section>`);
+  const el = $('#morning');
+  el.innerHTML = `<button class="m-close" data-a="closeMorning" aria-label="Chiudi">×</button>
+    <div class="slides" id="slides">${slides.join('')}</div>
+    <div class="m-dots">${slides.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>`;
+  renderMorningToday();
+  el.hidden = false; document.body.style.overflow = 'hidden';
+  const sl = $('#slides'), dots = el.querySelectorAll('.m-dots i'), all = [...sl.children];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) { e.target.classList.remove('run'); return; }
+    e.target.classList.add('in');
+    const i = all.indexOf(e.target);
+    dots.forEach((dd, j) => dd.classList.toggle('on', j === i));
+    clearTimeout(slideT);
+    if (i < all.length - 1){ // va avanti da sola
+      e.target.classList.remove('run'); void e.target.offsetWidth; e.target.classList.add('run');
+      slideT = setTimeout(() => sl.scrollTo({ left: sl.clientWidth * (i + 1), behavior: 'smooth' }), SLIDE_SECONDS * 1000);
+    }
+  }), { root: sl, threshold: 0.6 });
+  all.forEach(s => io.observe(s));
+  sl.addEventListener('click', e => { // tocco sulla frase = avanti
+    if (e.target.closest('[data-a]')) return;
+    const i = Math.round(sl.scrollLeft / sl.clientWidth);
+    if (i < all.length - 1) sl.scrollTo({ left: sl.clientWidth * (i + 1), behavior: 'smooth' });
+  });
+}
+function renderMorningToday(){
+  const el = $('#mToday'); if (!el) return;
+  const list = todayTasks();
+  el.innerHTML = `<div class="tag" style="margin-top:20px">Oggi</div>
+    <h1 class="big" style="margin-bottom:18px">${list.length ? 'Ti aspetta:' : 'Giornata libera.'}</h1>
+    ${list.map(({g, td}) => { const on = doneToday(td) || (!td.perWeek && td.done); return `
+      <button class="mt ${on ? 'done' : ''} ${isLate(td) ? 'late' : ''}" data-a="mToggle" data-g="${g.id}" data-t="${td.id}" style="--c:${g.color};--fg:${textOn(g.color)}">
+        <span class="check ${on ? 'on' : ''}">${ICON_CHECK}</span>
+        <span><b>${esc(td.text)}</b><small>${esc(g.name)}${td.perWeek ? ` · ${Math.min(weekCount(td), td.perWeek)} su ${td.perWeek} a settimana` : isLate(td) ? ` · scaduto il ${fmt(td.due)}` : ''}</small></span></button>`; }).join('')}
+    ${list.length ? '' : '<p class="small" style="margin-top:0">Nessuna scadenza per oggi.</p>'}
+    ${reportDue() ? `<button class="mt" data-a="mReport" style="--c:#8E4EC6"><span class="check" style="border-color:#8E4EC6">📨</span><span><b>Manda i progressi a Claude</b><small>${S.settings.lastReport ? `ultimo invio ${daysSinceReport()} giorni fa` : 'non l\'hai ancora fatto'} · un tocco, poi WhatsApp</small></span></button>` : ''}
+    <div style="margin-top:30px"><button class="btn big" data-a="closeMorning" style="background:#fff;color:#17151d">Inizia la giornata</button></div>`;
+}
+function closeMorning(){ clearTimeout(slideT); $('#morning').hidden = true; $('#morning').innerHTML = ''; document.body.style.overflow = ''; render(); }
+function maybeMorning(){
+  if (S.goals.length && !S.settings.noAutoMorning && S.settings.lastMorning !== today() && $('#morning').hidden) openMorning();
+}
+
+/* =========================================================
+   Pannelli (moduli)
+   ========================================================= */
+function openSheet({ title, body, submit = 'Salva', onSubmit, extra = '' }){
+  const el = $('#sheet');
+  el.querySelector('.sheet-panel').innerHTML = `<div class="grab"></div><h2>${esc(title)}</h2>
+    <form id="sheetForm" novalidate>${body}<div class="sheet-actions">
+      ${onSubmit ? `<button class="btn" type="submit">${esc(submit)}</button>` : ''}
+      <button class="btn ghost" type="button" data-a="closeSheet">${onSubmit ? 'Annulla' : 'Chiudi'}</button>${extra}</div></form>`;
+  el.hidden = false;
+  const f = $('#sheetForm');
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const bad = [...f.querySelectorAll('[required]')].find(i => !i.value.trim());
+    if (bad){ bad.focus(); toast('Compila i campi obbligatori'); return; }
+    if (onSubmit && (await onSubmit(new FormData(f), f)) !== false) closeSheet();
+  };
+  return f;
+}
+function closeSheet(){ $('#sheet').hidden = true; $('#sheet .sheet-panel').innerHTML = ''; }
+const prioSelect = v => `<select name="priority">${Object.keys(PRIOS).map(k => `<option value="${k}" ${k === v ? 'selected' : ''}>${PRIO_LABEL[k]}</option>`).join('')}</select>`;
+
+function goalForm(g){
+  const v = g || { name:'', cat:'forma', priority:'media', color:CATS.forma.color, start:today(), end:addDays(today(), 90), done:[...CATS.forma.done], path:[...CATS.forma.path], threshold:0.66 };
+  return `
+    <label class="f">Obiettivo<input name="name" required value="${esc(v.name)}" placeholder="Es. Mettermi in forma" autocomplete="off"></label>
+    <div class="row2">
+      <label class="f">Motivazione<select name="cat">${Object.entries(CATS).map(([k, c]) => `<option value="${k}" ${k === v.cat ? 'selected' : ''}>${c.label}</option>`).join('')}</select></label>
+      <label class="f">Colore<input type="color" name="color" value="${v.color}"></label>
+    </div>
+    <div class="row2">
+      <label class="f">Inizio<input type="date" name="start" required value="${v.start}"></label>
+      <label class="f">Fine<input type="date" name="end" required value="${v.end}"></label>
+    </div>
+    <label class="f">Priorità${prioSelect(v.priority)}<div class="hint">Al mattino vedi i ${MORNING_MAX} obiettivi più importanti.</div></label>
+    <fieldset><legend>✓ Mantra quando sei in linea</legend>
+      <label class="f">Frase grande<input name="d0" value="${esc(v.done[0])}"></label>
+      <label class="f">Frase piccola<input name="d1" value="${esc(v.done[1] || '')}"></label></fieldset>
+    <fieldset><legend>→ Mantra quando sei in cammino</legend>
+      <label class="f">Frase grande<input name="p0" value="${esc(v.path[0])}"></label>
+      <label class="f">Frase piccola<input name="p1" value="${esc(v.path[1] || '')}"></label></fieldset>
+    <label class="f">Sei «in linea» se negli ultimi 7 giorni hai fatto almeno…
+      <select name="threshold">${THRESHOLDS.map(([n, l]) => `<option value="${n}" ${Math.abs(n - v.threshold) < 1e-6 ? 'selected' : ''}>${l} delle attività ripetute</option>`).join('')}</select></label>
+    <p class="muted" style="font-size:13px;margin-top:-6px">Scrivi i mantra al passato, come se fosse già successo. Puoi tenere quelli proposti o cambiarli.</p>`;
+}
+function wireGoalForm(form){
+  const f = form.elements;
+  let prev = f.cat.value;
+  f.cat.addEventListener('change', () => {
+    const o = CATS[prev], n = CATS[f.cat.value];
+    if (f.color.value.toLowerCase() === o.color.toLowerCase()) f.color.value = n.color;
+    [['d0', 'done', 0], ['d1', 'done', 1], ['p0', 'path', 0], ['p1', 'path', 1]].forEach(([k, key, i]) => {
+      if (!f[k].value.trim() || f[k].value === o[key][i]) f[k].value = n[key][i];
+    });
+    prev = f.cat.value;
+  });
+}
+function readGoal(fd, g){
+  const start = fd.get('start'), end = fd.get('end');
+  if (!isDate(start) || !isDate(end)){ toast('Controlla le date'); return false; }
+  if (end < start){ toast('La fine deve venire dopo l\'inizio'); return false; }
+  Object.assign(g, { name: fd.get('name').trim(), cat: fd.get('cat'), priority: safePrio(fd.get('priority')), color: fd.get('color'), start, end,
+    done: [fd.get('d0').trim(), fd.get('d1').trim()], path: [fd.get('p0').trim(), fd.get('p1').trim()], threshold: Number(fd.get('threshold')) });
+  return true;
+}
+function dependents(g, id){ // tutti i task che (anche indirettamente) vengono dopo di questo
+  const out = new Set([id]); let grew = true;
+  while (grew){ grew = false; for (const t of g.todos) if (!out.has(t.id) && t.after.some(a => out.has(a))){ out.add(t.id); grew = true; } }
+  return out;
+}
+function todoForm(g, t){
+  const v = t || { text:'', desc:'', due:'', perWeek:0, priority:'media', duration:0, after:[] };
+  const block = t ? dependents(g, t.id) : new Set();
+  const others = g.todos.filter(o => !o.perWeek && !block.has(o.id));
+  return `
+    <label class="f">Cosa devi fare<input name="text" required value="${esc(v.text)}" placeholder="Es. Chiamare la palestra" autocomplete="off"></label>
+    <div class="row2">
+      <label class="f">Priorità${prioSelect(v.priority)}</label>
+      <label class="f">Quante volte<select name="perWeek">
+        <option value="0" ${!v.perWeek ? 'selected' : ''}>Una volta sola</option>
+        ${[1,2,3,4,5,6,7].map(n => `<option value="${n}" ${v.perWeek === n ? 'selected' : ''}>${n === 7 ? 'Ogni giorno' : n + (n === 1 ? ' volta' : ' volte') + ' a sett.'}</option>`).join('')}</select></label>
+    </div>
+    <div id="oneOff" ${v.perWeek ? 'hidden' : ''}>
+      <div class="row2">
+        <label class="f">Scadenza<input type="date" name="due" value="${v.due}"></label>
+        <label class="f">Durata (giorni)<input type="number" name="duration" min="1" max="365" inputmode="numeric" value="${v.duration || ''}" placeholder="1"></label>
+      </div>
+      ${others.length ? `<div class="f">Viene dopo di…<div class="deps">${others.map(o => `<label><input type="checkbox" name="after" value="${o.id}" ${v.after.includes(o.id) ? 'checked' : ''}><span>${esc(o.text)}${o.done ? ' <span class="muted">(fatto)</span>' : ''}</span></label>`).join('')}</div>
+        <div class="hint">Serve per il percorso critico: cosa deve essere finito prima di poter iniziare questo.</div></div>` : ''}
+    </div>
+    <label class="f">Descrizione (facoltativa)<textarea name="desc" placeholder="Dettagli, note, un perché…&#10;Numeri di telefono e link diventano cliccabili.">${esc(v.desc)}</textarea></label>`;
+}
+function wireTodoForm(form){ const s = form.elements.perWeek; s.addEventListener('change', () => { $('#oneOff').hidden = s.value !== '0'; }); }
+function readTodo(fd, td){
+  const pw = Number(fd.get('perWeek'));
+  Object.assign(td, { text: fd.get('text').trim(), desc: fd.get('desc').trim(), priority: safePrio(fd.get('priority')), perWeek: pw,
+    due: pw ? '' : (fd.get('due') || ''), duration: pw ? 0 : Math.max(0, Math.min(365, Math.round(Number(fd.get('duration'))) || 0)),
+    after: pw ? [] : fd.getAll('after').map(String).filter(id => id !== td.id) });
+}
+
+function resizeImage(file, max = 900){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.82));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('immagine non leggibile')); };
+    img.src = url;
+  });
+}
+let pendingImg = '';
+function pickImage(){
+  return new Promise(res => {
+    const inp = $('#imgFile'); inp.value = '';
+    inp.onchange = async () => { const f = inp.files[0]; if (!f) return res(''); try { res(await resizeImage(f)); } catch(e){ toast('Non riesco a leggere questa foto'); res(''); } };
+    inp.click();
+  });
+}
+
+/* =========================================================
+   Azioni (tocchi)
+   ========================================================= */
+const goalOf = el => S.goals.find(g => g.id === el.dataset.g);
+const actions = {
+  tab(el){ view.tab = el.dataset.tab; view.goal = null; render(); window.scrollTo(0, 0); },
+  openGoal(el){ view.goal = el.dataset.g; render(); window.scrollTo(0, 0); },
+  openGoalFromGantt(el){ view.tab = 'obiettivi'; view.goal = el.dataset.g; render(); window.scrollTo(0, 0); },
+  back(){ view.goal = null; render(); },
+  zoom(el){ view.zoom = el.dataset.z; render(); },
+  morning(){ openMorning(); },
+  closeMorning(){ closeMorning(); },
+  closeSheet(){ closeSheet(); },
+  toggle(el){ const td = toggleTodo(el.dataset.g, el.dataset.t); if (td && doneToday(td)) toast('Fatto ✓ Un passo in più'); render(); },
+  mToggle(el){ toggleTodo(el.dataset.g, el.dataset.t); renderMorningToday(); },
+  mReport(){ closeMorning(); exportReport(); },
+
+  newGoal(){
+    const f = openSheet({ title: 'Nuovo obiettivo', body: goalForm(), submit: 'Crea obiettivo', onSubmit: fd => {
+      const g = { id: uid(), todos: [], milestones: [] };
+      if (!readGoal(fd, g)) return false;
+      S.goals.push(g); changed(); view.tab = 'obiettivi'; view.goal = g.id; render(); window.scrollTo(0, 0);
+      toast('Obiettivo creato. Ora aggiungi le cose da fare.');
+    }});
+    wireGoalForm(f); f.elements.name.focus();
+  },
+  editGoal(el){
+    const g = goalOf(el);
+    const f = openSheet({ title: 'Modifica obiettivo', body: goalForm(g), onSubmit: fd => { if (!readGoal(fd, g)) return false; changed(); render(); },
+      extra: `<button class="btn danger" type="button" data-a="delGoal" data-g="${g.id}">Elimina obiettivo</button>` });
+    wireGoalForm(f);
+  },
+  delGoal(el){
+    const g = goalOf(el);
+    if (!confirm(`Eliminare «${g.name}» con tutte le sue attività e milestone?`)) return;
+    S.goals = S.goals.filter(x => x !== g); changed(); closeSheet(); view.goal = null; render();
+  },
+  newTodo(el){
+    const g = goalOf(el);
+    const f = openSheet({ title: 'Nuova cosa da fare', body: todoForm(g), submit: 'Aggiungi', onSubmit: fd => {
+      const td = cleanTodo({ id: uid(), text: 'x' }); readTodo(fd, td); g.todos.push(td); changed(); render();
+    }});
+    wireTodoForm(f); f.elements.text.focus();
+  },
+  editTodo(el){
+    const g = goalOf(el), td = g && g.todos.find(t => t.id === el.dataset.t); if (!td) return;
+    const f = openSheet({ title: 'Modifica', body: todoForm(g, td), onSubmit: fd => { readTodo(fd, td); changed(); render(); },
+      extra: `<button class="btn danger" type="button" data-a="delTodo" data-g="${g.id}" data-t="${td.id}">Elimina</button>` });
+    wireTodoForm(f);
+  },
+  delTodo(el){
+    const g = goalOf(el), id = el.dataset.t;
+    g.todos = g.todos.filter(t => t.id !== id); g.todos.forEach(t => { t.after = t.after.filter(a => a !== id); });
+    changed(); closeSheet(); render();
+  },
+  newMs(el){
+    const g = goalOf(el); pendingImg = '';
+    openSheet({ title: 'Nuova milestone', submit: 'Aggiungi', body: `
+      <label class="f">Titolo<input name="title" required placeholder="Es. Primi 5 km di corsa" autocomplete="off"></label>
+      <label class="f">Data<input type="date" name="date" required value="${addDays(today(), 30)}"></label>
+      <div class="f">Immagine (facoltativa)<div id="imgPrev" class="ms" style="--c:${g.color};width:120px;margin-top:8px"><div class="img">🏁</div></div>
+        <button type="button" class="btn small ghost" data-a="pickMsImg" style="margin-top:10px">Scegli una foto</button></div>`,
+      onSubmit: fd => {
+        if (!isDate(fd.get('date'))){ toast('Controlla la data'); return false; }
+        g.milestones.push({ id: uid(), title: fd.get('title').trim(), date: fd.get('date'), img: pendingImg });
+        pendingImg = ''; changed(); render();
+      }});
+  },
+  async pickMsImg(){
+    const img = await pickImage(); if (!img) return;
+    pendingImg = img;
+    const p = $('#imgPrev .img'); if (p){ p.style.backgroundImage = `url('${img}')`; p.textContent = ''; }
+  },
+  viewMs(el){
+    const g = goalOf(el), m = g && g.milestones.find(x => x.id === el.dataset.m); if (!m) return;
+    openSheet({ title: m.title, body: `<div class="viewer">${m.img ? `<img src="${m.img}" alt="">` : '<div class="empty"><div class="ico">🏁</div></div>'}
+      <p><span class="gdot" style="--c:${g.color}"></span><b>${esc(g.name)}</b><br><span class="muted">${fmt(m.date, {weekday:'long', day:'numeric', month:'long', year:'numeric'})}${diffDays(today(), m.date) > 0 ? ` · tra ${diffDays(today(), m.date)} giorni` : ''}</span></p></div>`,
+      extra: `<button class="btn ghost" type="button" data-a="changeMsImg" data-g="${g.id}" data-m="${m.id}">${m.img ? 'Cambia foto' : 'Aggiungi foto'}</button>
+              <button class="btn danger" type="button" data-a="delMs" data-g="${g.id}" data-m="${m.id}">Elimina milestone</button>` });
+  },
+  async changeMsImg(el){
+    const g = goalOf(el), m = g.milestones.find(x => x.id === el.dataset.m);
+    const img = await pickImage(); if (!img) return;
+    m.img = img; changed(); render(); actions.viewMs(el);
+  },
+  delMs(el){
+    const g = goalOf(el); if (!confirm('Eliminare questa milestone?')) return;
+    g.milestones = g.milestones.filter(x => x.id !== el.dataset.m); changed(); closeSheet(); render();
+  },
+  example(){
+    const t = today(), c = CATS.forma, a = uid(), b = uid();
+    S.goals.push(cleanGoal({ id: uid(), name: 'Mettermi in forma', cat: 'forma', priority: 'alta', start: addDays(t, -14), end: addDays(t, 60), threshold: 0.66,
+      todos: [
+        { id: uid(), text: 'Allenamento', desc: '45 minuti, anche a casa va bene', perWeek: 3, doneDates: [addDays(t, -1), addDays(t, -3)] },
+        { id: a, text: 'Chiamare la palestra per gli orari', desc: 'Palestra Centro: 333 123 4567\nhttps://www.example.com/orari', priority: 'alta', due: t, duration: 1 },
+        { id: b, text: 'Iscrivermi e fare la visita medica', priority: 'media', duration: 7, after: [a] },
+        { id: uid(), text: 'Comprare le scarpe da corsa', priority: 'bassa', duration: 2, due: addDays(t, 5) },
+      ],
+      milestones: [{ title: 'Primi 5 km di corsa', date: addDays(t, 30) }, { title: 'In forma per la primavera', date: addDays(t, 58) }] }));
+    changed(); const g = S.goals[S.goals.length - 1]; view.tab = 'obiettivi'; view.goal = g.id; render();
+    toast('Esempio creato: 2 allenamenti su 3 già fatti');
+  },
+  report(){ exportReport(); },
+  export(){ exportData(); },
+  openFile(){ const i = $('#openFile'); i.value = ''; i.click(); },
+  acceptProp(el){
+    const p = S.inbox.proposals.find(x => x.pid === el.dataset.p);
+    if (p && applyProposal(p)){ changed(); toast('Fatto: proposta applicata'); } else toast('Non applicabile: l\'elemento non esiste più');
+    render();
+  },
+  rejectProp(el){ const p = S.inbox.proposals.find(x => x.pid === el.dataset.p); if (p){ p.status = 'scartata'; save(); render(); } },
+  acceptAll(){
+    let n = 0; for (const p of pendingProposals()) if (applyProposal(p)) n++;
+    changed(); render(); toast(`${n} proposte applicate`);
+  },
+  clearInbox(){ S.inbox = null; save(); render(); },
+  toggleAuto(){ S.settings.noAutoMorning = !S.settings.noAutoMorning; save(); render(); },
+  wipe(){
+    if (!confirm('Cancellare TUTTI gli obiettivi, le attività e le foto? Non si può annullare.')) return;
+    S = { goals: [], settings: {}, inbox: null }; changed(); save(true); view.goal = null; view.tab = 'oggi'; render(); toast('Dati cancellati');
+  },
+};
+document.addEventListener('click', e => {
+  if (e.target.closest('a[href]')) return; // link, chiama, WhatsApp: lascia fare al telefono
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  const fn = actions[el.dataset.a]; if (fn){ e.preventDefault(); fn(el, e); }
+});
+
+/* =========================================================
+   File: copia completa, riepilogo per Claude, aggiornamento da Claude
+   ========================================================= */
+/* Zip semplice (senza compressione), per mandare il riepilogo su WhatsApp */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++){ let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(b){ let c = ~0; for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 255] ^ (c >>> 8); return (~c) >>> 0; }
+function makeZip(files){ // files: [{ name, text }]
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  const d = new Date(), tm = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), dt = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  for (const f of files){
+    const name = enc.encode(f.name), data = enc.encode(f.text), crc = crc32(data);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint16(10, tm, true); h.setUint16(12, dt, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true);
+    h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+    parts.push(new Uint8Array(h.buffer), name, data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true);
+    c.setUint16(12, tm, true); c.setUint16(14, dt, true); c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true);
+    c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+    central.push(new Uint8Array(c.buffer), name);
+    off += 30 + name.length + data.length;
+  }
+  const size = central.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, size, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: 'application/zip' });
+}
+async function shareFile(name, content, type = 'application/json'){
+  const file = new File([content], name, { type });
+  if (navigator.canShare && navigator.canShare({ files: [file] })){
+    try { await navigator.share({ files: [file], title: name }); return true; }
+    catch(e){ if (e.name === 'AbortError') return false; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  return true;
+}
+async function exportData(){
+  const ok = await shareFile(`gia-backup-${today()}.json`, JSON.stringify({ app: 'gia', kind: 'backup', version: 2, exportedAt: new Date().toISOString(), data: S }));
+  if (ok){ S.settings.lastBackup = today(); save(); render(); toast('Copia salvata'); }
+}
+function buildReport(){
+  return {
+    app: 'gia', kind: 'avanzamento', version: 2, date: today(), exportedAt: new Date().toISOString(),
+    goals: goalsByPrio().map(g => {
+      const s = goalStats(g), c = cpmOf(g);
+      return {
+        id: g.id, name: g.name, motivation: CATS[g.cat].label, priority: g.priority, start: g.start, end: g.end,
+        onTrack: onTrack(g), progress: { label: statsLabel(g), got: s.got, need: s.need, threshold: g.threshold },
+        mantra: onTrack(g) ? g.done : g.path,
+        criticalPath: c.active ? { forecastEnd: c.forecast, late: c.late, daysOverEnd: c.late ? c.overBy : 0, chain: c.chain.map(t => t.id) } : null,
+        todos: g.todos.map(t => {
+          const r = c.active && c.R[t.id];
+          return { id: t.id, text: t.text, desc: t.desc, priority: t.priority,
+            ...(t.perWeek ? { perWeek: t.perWeek, doneLast7Days: weekCount(t), doneDates: t.doneDates.slice(-30) }
+                          : { done: t.done, doneAt: t.doneAt, due: t.due, overdue: isLate(t), duration: t.duration, after: t.after,
+                              ...(r ? { plannedStart: r.start, plannedEnd: r.end, slackDays: r.slack, critical: r.critical } : {}) }) };
+        }),
+        milestones: g.milestones.map(m => ({ id: m.id, title: m.title, date: m.date, hasImage: !!m.img })),
+      };
+    }),
+    lastProposals: S.inbox ? { date: S.inbox.date, accepted: S.inbox.proposals.filter(p => p.status === 'accettata').length, rejected: S.inbox.proposals.filter(p => p.status === 'scartata').length, pending: pendingProposals().length } : null,
+  };
+}
+function summaryMd(R){ // versione leggibile da una persona
+  const L = [`# Già · avanzamento del ${fmt(R.date, {weekday:'long', day:'numeric', month:'long', year:'numeric'})}`, ''];
+  for (const g of R.goals){
+    L.push(`## ${g.name} (priorità ${g.priority})`, `- Periodo: ${fmt(g.start)} → ${fmt(g.end)} · ${g.onTrack ? 'in linea ✓' : 'in cammino'} · ${g.progress.label}`);
+    if (g.criticalPath) L.push(`- Arrivo previsto: ${fmt(g.criticalPath.forecastEnd)}${g.criticalPath.late ? ` ⚠︎ ${g.criticalPath.daysOverEnd} giorni oltre la fine` : ' (dentro la fine)'}`);
+    const open = g.todos.filter(t => !t.perWeek && !t.done), hab = g.todos.filter(t => t.perWeek), done = g.todos.filter(t => !t.perWeek && t.done);
+    if (hab.length) L.push('', '**Abitudini**', ...hab.map(t => `- ${t.text}: ${t.doneLast7Days} su ${t.perWeek} negli ultimi 7 giorni`));
+    if (open.length) L.push('', '**Da fare**', ...open.map(t => `- ${t.overdue ? '⚠︎ SCADUTO ' : ''}${t.critical ? '[critico] ' : ''}${t.text} · ${t.priority}${t.due ? ' · entro ' + fmt(t.due) : ''}${t.duration ? ' · ' + t.duration + ' g' : ''}${t.desc ? '\n  ' + t.desc.replace(/\n/g, '\n  ') : ''}`));
+    if (done.length) L.push('', '**Fatti**', ...done.map(t => `- ${t.text}${t.doneAt ? ' (' + fmt(t.doneAt) + ')' : ''}`));
+    if (g.milestones.length) L.push('', '**Milestone**', ...g.milestones.map(m => `- ${fmt(m.date)} · ${m.title}`));
+    L.push('');
+  }
+  return L.join('\n');
+}
+async function exportReport(){
+  if (!S.goals.length){ toast('Prima crea almeno un obiettivo'); return; }
+  const R = buildReport();
+  const zip = makeZip([{ name: 'avanzamento.json', text: JSON.stringify(R, null, 1) }, { name: 'riepilogo.md', text: summaryMd(R) }]);
+  const ok = await shareFile(`gia-avanzamento-${today()}.zip`, zip, 'application/zip');
+  if (ok){ S.settings.lastReport = today(); save(); render(); toast('Zip pronto: mandalo su WhatsApp'); }
+}
+$('#openFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  let raw;
+  try { raw = JSON.parse(await f.text()); } catch(err){ toast('Questo file non è leggibile'); return; }
+  if (raw && raw.kind === 'aggiornamento'){
+    const inbox = cleanInbox(raw);
+    if (!inbox || !inbox.proposals.length && !inbox.message){ toast('L\'aggiornamento è vuoto'); return; }
+    if (pendingProposals().length && !confirm('Hai ancora proposte da valutare. Sostituirle con quelle nuove?')) return;
+    S.inbox = inbox; save(true); view.tab = 'altro'; render(); window.scrollTo(0, 0);
+    toast(`${inbox.proposals.length} proposte da Claude`); return;
+  }
+  if (raw && raw.kind === 'avanzamento'){ toast('Questo è il riepilogo da mandare a Claude, non una copia'); return; }
+  const data = normalize(raw && (raw.data || raw));
+  if (!data.goals.length && !confirm('Il file non contiene obiettivi. Continuare comunque?')) return;
+  if (S.goals.length && !confirm(`Sostituire i dati attuali con la copia (${data.goals.length} obiettivi)?`)) return;
+  S = data; changed(); save(true); view.goal = null; render(); toast('Copia ripristinata');
+});
+
+/* =========================================================
+   Avvio
+   ========================================================= */
+(async function init(){
+  S = normalize(await store.load());
+  if (!S.settings.firstUse){ S.settings.firstUse = today(); save(); }
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  render();
+  maybeMorning();
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>
